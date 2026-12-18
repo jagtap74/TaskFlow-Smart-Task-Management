@@ -122,6 +122,32 @@ The following functionalities have been tested:
 
 All core functionalities were tested manually.
 
+## AI Development Experience (Code0)
+
+Code0, the AI development tool, was used to review and improve the TaskFlow application during development.
+
+### 1. Project Structure Review
+- Used Code0 to review the project structure and folder organization.
+- It helped identify areas for possible improvement.
+- Independently verified the project files and folder structure.
+
+### 2. Frontend Code Review
+- Used Code0 to analyze the React frontend and Axios API integration.
+- It explained task creation, editing, deletion, search, and filtering workflows.
+- Independently tested these functionalities in the browser.
+
+### 3. Backend API Review
+- Used Code0 to review Express routes, controllers, and MongoDB model validation.
+- It helped identify possible improvements in validation and error handling.
+- Independently verified the API implementation and tested CRUD operations.
+
+### 4. Error Handling Review
+- Used Code0 to review the backend error responses.
+- It suggested improvements for consistent API responses.
+- Implemented the selected improvements and independently tested task creation and deletion.
+
+Code0 was used as a development assistant. All suggested changes were reviewed, and the application functionality was manually verified.
+
 ## Demo Video
 
 Watch the TaskFlow application demo:

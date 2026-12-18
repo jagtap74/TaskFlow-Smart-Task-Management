@@ -33,23 +33,41 @@ TaskFlow is a full-stack task management application that helps users create, vi
 - Mongoose
 
 ## Project Structure
-```text
 taskflow/
 ├── backend/
 │   ├── config/
+│   │   └── db.js
 │   ├── controllers/
+│   │   └── taskController.js
 │   ├── models/
+│   │   └── Task.js
 │   ├── routes/
-│   └── server.js
+│   │   └── taskRoutes.js
+│   ├── .env.example
+│   ├── server.js
+│   └── package.json
 │
 ├── frontend/
-│   └── src/
-│       ├── App.jsx
-│       ├── App.css
-│       └── api.js
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── api.js
+│   │   └── main.jsx
+│   └── package.json
 │
+├── screenshots/
+├── demo/
+├── .gitignore
 └── README.md
-```
+
+## Application Architecture
+
+1. React frontend provides the user interface.
+2. Axios sends HTTP requests to the Express backend.
+3. Express routes handle API requests.
+4. Controllers process task operations.
+5. Mongoose communicates with MongoDB Atlas.
+6. Task data is stored and retrieved from MongoDB.
 
 ## Installation and Setup
 

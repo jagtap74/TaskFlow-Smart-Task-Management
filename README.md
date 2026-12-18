@@ -56,7 +56,7 @@ taskflow/
 ### 1. Clone the Repository
 ```bash
 git clone https://github.com/jagtap74/TaskFlow-Smart-Task-Management
-cd taskflow
+cd TaskFlow-Smart-Task-Management
 ```
 
 
@@ -99,10 +99,12 @@ Open the local URL displayed by Vite in your browser.
 
 ## Validation
 - Task title is required.
-- Task title must contain at least 3 characters.
-- Task title cannot exceed 100 characters.
+- Task title must contain between 3 and 100 characters.
 - Priority and status values are validated.
-- Due date is validated.
+- Due date must follow the YYYY-MM-DD format.
+- Invalid calendar dates are rejected.
+- Invalid Task IDs are handled with user-friendly error messages.
+- Mongoose validation errors are handled.
 
 ## Database
 MongoDB Atlas is used to store task information.
@@ -112,15 +114,23 @@ Core CRUD operations, search, filtering, dashboard summary, and basic validation
 
 ## Testing
 The following functionalities have been tested:
+
 - Create a task
 - View all tasks
 - Update task details
 - Delete a task
-- Search tasks
+- Search tasks by title
 - Filter tasks by status
 - Validate empty and short task titles
+- Validate due date format
+- Reject invalid calendar dates in Create API
+- Reject invalid calendar dates in Update API
+- Accept valid due dates
+- Clear due dates during task updates
+- Handle invalid Task IDs in Update API
+- Handle invalid Task IDs in Delete API
 
-All core functionalities were tested manually.
+All core functionalities and API validations were manually tested using the browser and Postman.
 
 ## AI Development Experience (Code0)
 
@@ -147,6 +157,13 @@ Code0, the AI development tool, was used to review and improve the TaskFlow appl
 - Implemented the selected improvements and independently tested task creation and deletion.
 
 Code0 was used as a development assistant. All suggested changes were reviewed, and the application functionality was manually verified.
+
+### 5. Due Date Validation Review
+
+- Used Code0 to review and improve backend due date validation.
+- It helped implement strict YYYY-MM-DD format and calendar date validation.
+- Independently tested valid and invalid dates using Postman.
+- Verified that invalid dates are rejected by both Create and Update APIs.
 
 ## Demo Video
 

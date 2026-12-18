@@ -33,6 +33,9 @@ TaskFlow is a full-stack task management application that helps users create, vi
 - Mongoose
 
 ## Project Structure
+## Project Structure
+
+```text
 taskflow/
 ├── backend/
 │   ├── config/
@@ -46,7 +49,6 @@ taskflow/
 │   ├── .env.example
 │   ├── server.js
 │   └── package.json
-│
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
@@ -54,11 +56,11 @@ taskflow/
 │   │   ├── api.js
 │   │   └── main.jsx
 │   └── package.json
-│
 ├── screenshots/
 ├── demo/
 ├── .gitignore
 └── README.md
+```
 
 ## Application Architecture
 

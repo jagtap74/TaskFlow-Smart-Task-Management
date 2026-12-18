@@ -130,14 +130,18 @@ Watch the TaskFlow application demo:
 
 ## Screenshots
 
+
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard Top](screenshots/dashboard-top.png)
+![Dashboard Bottom](screenshots/dashboard-bottom.png)
 
 ### Add Task
 ![Add Task](screenshots/add-task.png)
+![Add Task Success](screenshots/add-task-success.png)
 
 ### Edit Task
-![Edit Task](screenshots/edit-task.png)
+![Edit Task Top](screenshots/edit-task-top.png)
+![Edit Task Bottom](screenshots/edit-task-bottom.png)
 
 ### Delete Task
-![Delete Task](screenshots/delete-task.png)
+![Delete Task Success](screenshots/delete-task-success.png)

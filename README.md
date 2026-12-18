@@ -40,7 +40,6 @@ taskflow/
 │   ├── controllers/
 │   ├── models/
 │   ├── routes/
-│   ├── .env
 │   └── server.js
 │
 ├── frontend/
@@ -56,9 +55,10 @@ taskflow/
 
 ### 1. Clone the Repository
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/jagtap74/TaskFlow-Smart-Task-Management
 cd taskflow
 ```
+
 
 ### 2. Backend Setup
 ```bash
@@ -109,3 +109,15 @@ MongoDB Atlas is used to store task information.
 
 ## Project Status
 Core CRUD operations, search, filtering, dashboard summary, and basic validation have been implemented and tested.
+
+## Testing
+The following functionalities have been tested:
+- Create a task
+- View all tasks
+- Update task details
+- Delete a task
+- Search tasks
+- Filter tasks by status
+- Validate empty and short task titles
+
+All core functionalities were tested manually.

@@ -65,11 +65,34 @@ const createTask = async (req, res) => {
     }
 
     // Validate due date
-    if (dueDate && isNaN(Date.parse(dueDate))) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a valid due date.",
-      });
+    // Strict due date validation
+    let dueDateValue = null;
+
+    if (dueDate) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) {
+        return res.status(400).json({
+          success: false,
+          message: "Please enter a valid due date in YYYY-MM-DD format.",
+        });
+      }
+
+      const [year, month, day] = dueDate.split("-").map(Number);
+      const parsed = new Date(Date.UTC(year, month - 1, day));
+
+      const isValidCalendarDate =
+        !isNaN(parsed.getTime()) &&
+        parsed.getUTCFullYear() === year &&
+        parsed.getUTCMonth() === month - 1 &&
+        parsed.getUTCDate() === day;
+
+      if (!isValidCalendarDate) {
+        return res.status(400).json({
+          success: false,
+          message: "Please enter a valid due date.",
+        });
+      }
+
+      dueDateValue = parsed;
     }
 
     const task = await Task.create({
@@ -77,7 +100,7 @@ const createTask = async (req, res) => {
       description: description || "",
       status,
       priority,
-      dueDate: dueDate || null,
+      dueDate: dueDateValue,
     });
 
     res.status(201).json({
@@ -150,11 +173,34 @@ const updateTask = async (req, res) => {
       });
     }
 
-    if (dueDate && isNaN(Date.parse(dueDate))) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a valid due date.",
-      });
+    // Strict due date validation
+    let dueDateValue = null;
+
+    if (dueDate) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) {
+        return res.status(400).json({
+          success: false,
+          message: "Please enter a valid due date in YYYY-MM-DD format.",
+        });
+      }
+
+      const [year, month, day] = dueDate.split("-").map(Number);
+      const parsed = new Date(Date.UTC(year, month - 1, day));
+
+      const isValidCalendarDate =
+        !isNaN(parsed.getTime()) &&
+        parsed.getUTCFullYear() === year &&
+        parsed.getUTCMonth() === month - 1 &&
+        parsed.getUTCDate() === day;
+
+      if (!isValidCalendarDate) {
+        return res.status(400).json({
+          success: false,
+          message: "Please enter a valid due date.",
+        });
+      }
+
+      dueDateValue = parsed;
     }
 
     const updateData = {};
@@ -163,7 +209,7 @@ const updateTask = async (req, res) => {
     if (description !== undefined) updateData.description = description;
     if (status !== undefined) updateData.status = status;
     if (priority !== undefined) updateData.priority = priority;
-    if (dueDate !== undefined) updateData.dueDate = dueDate || null;
+    if (dueDate !== undefined) updateData.dueDate = dueDateValue;
 
     const task = await Task.findByIdAndUpdate(
       req.params.id,

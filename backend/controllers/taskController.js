@@ -240,7 +240,7 @@ const updateTask = async (req, res) => {
     if (error.name === "CastError") {
       return res.status(400).json({
         success: false,
-        message: error.message,
+        message: "Invalid task ID.",
       });
     }
 
@@ -269,7 +269,14 @@ const deleteTask = async (req, res) => {
       message: "Task deleted successfully.",
     });
   } catch (error) {
-    res.status(500).json({
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid task ID.",
+      });
+    }
+
+    return res.status(500).json({
       success: false,
       message: "Unable to delete task. Please try again.",
     });

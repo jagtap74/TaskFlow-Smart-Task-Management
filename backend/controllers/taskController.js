@@ -86,9 +86,23 @@ const createTask = async (req, res) => {
       data: task,
     });
   } catch (error) {
-    res.status(400).json({
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Unable to create task. Please try again.",
     });
   }
 };
@@ -170,9 +184,23 @@ const updateTask = async (req, res) => {
       data: task,
     });
   } catch (error) {
-    res.status(400).json({
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Unable to update task. Please try again.",
     });
   }
 };

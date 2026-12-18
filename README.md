@@ -188,3 +188,10 @@ Watch the TaskFlow application demo:
 
 ### 4. Delete Task
 ![Delete Task Success](screenshots/delete-task-success.png)
+
+## Known Limitations
+
+- User authentication is not currently implemented.
+- Search and status filtering are handled on the frontend.
+- Pagination is not currently supported.
+- Automated test cases are not configured. Manual testing was performed using the browser and Postman.

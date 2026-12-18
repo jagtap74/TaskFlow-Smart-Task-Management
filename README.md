@@ -121,3 +121,23 @@ The following functionalities have been tested:
 - Validate empty and short task titles
 
 All core functionalities were tested manually.
+
+## Demo Video
+
+Watch the TaskFlow application demo:
+
+[TaskFlow Demo Video](demo/TaskFlow-Demo.mp4)
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Add Task
+![Add Task](screenshots/add-task.png)
+
+### Edit Task
+![Edit Task](screenshots/edit-task.png)
+
+### Delete Task
+![Delete Task](screenshots/delete-task.png)

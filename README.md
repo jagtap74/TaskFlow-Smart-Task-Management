@@ -131,8 +131,6 @@ Watch the TaskFlow application demo:
 ## Screenshots
 
 
-## Screenshots
-
 ### 1. Dashboard
 ![Dashboard Top](screenshots/dashboard-top.png)
 ![Dashboard Bottom](screenshots/dashboard-bottom.png)
